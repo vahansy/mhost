@@ -12,7 +12,7 @@ cleanup() { sudo umount "$TMP/proc" 2>/dev/null || true; sudo rm -rf "$TMP" 2>/d
 trap cleanup EXIT
 
 echo "==> unpack"
-tar --zstd -xf "$TARBALL" -C "$TMP"
+tar -zxf "$TARBALL" -C "$TMP"
 
 echo "==> node"
 sudo chroot "$TMP" /usr/local/bin/node -v
