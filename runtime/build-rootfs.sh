@@ -104,7 +104,7 @@ cat > "$MANIFEST" <<EOF
 EOF
 
 TARBALL="$OUT/rootfs-arm64-${PACK_VERSION}.tar.zst"
-tar --zstd -cf "$TARBALL" -C "$ROOTFS" .
+tar --zstd --numeric-owner --exclude=./root --exclude=./etc/shadow --exclude=./etc/gshadow --exclude=./etc/gshadow- --exclude=./etc/passwd- --exclude=./etc/security/opasswd --exclude=./etc/ssl/private --exclude=./var/log/btmp --exclude=./var/log/wtmp --exclude=./var/log/lastlog --exclude=./var/cache/apt/archives/lock --exclude=./var/cache/apt/archives/partial --exclude=./var/cache/ldconfig --exclude=./var/cache/debconf/passwords.dat --exclude=./var/lib/dpkg/lock* --exclude=./var/lib/dpkg/triggers -cf "$TARBALL" -C "$ROOTFS" .
 SHA="$(sha256sum "$TARBALL" | awk '{print $1}')"
 SIZE="$(stat -c%s "$TARBALL")"
 python3 - "$MANIFEST" "$SHA" "$SIZE" <<'PY'
