@@ -1,0 +1,200 @@
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/mounts': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/mountinfo': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/clear_refs': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/smaps': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/smaps_rollup': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/pagemap': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/current': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/prev': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/exec': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/fscreate': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/keycreate': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/sockcreate': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/smack/current': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/apparmor/current': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/apparmor/prev': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/attr/apparmor/exec': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/wchan': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/stack': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/schedstat': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/latency': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/cpuset': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/cgroup': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/oom_score': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/oom_adj': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/oom_score_adj': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/loginuid': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/sessionid': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/io': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/uid_map': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/gid_map': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/projid_map': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/setgroups': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/patch_state': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/ksm_merging_pages': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/task/6741/ksm_stat': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fd/0': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fd/1': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fd/2': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fd/4': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fd/5': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fd/142': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fd/145': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ab31c72b0000-ab31c72bd000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ab31c72cf000-ab31c72d0000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ab31c72d0000-ab31c72d1000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9cc00000-ffbf9ceeb000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d046000-ffbf9d09f000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d09f000-ffbf9d0a0000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d0a0000-ffbf9d23a000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d23a000-ffbf9d24d000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d24d000-ffbf9d250000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d250000-ffbf9d252000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d25e000-ffbf9d25f000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d25f000-ffbf9d260000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d260000-ffbf9d287000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d287000-ffbf9d288000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d288000-ffbf9d289000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d289000-ffbf9d28a000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d28a000-ffbf9d28b000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d28b000-ffbf9d28c000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d28c000-ffbf9d28d000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d28d000-ffbf9d28e000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d28e000-ffbf9d295000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d295000-ffbf9d296000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d29e000-ffbf9d2a0000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/map_files/ffbf9d2a0000-ffbf9d2a2000': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fdinfo/0': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fdinfo/1': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fdinfo/2': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fdinfo/4': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fdinfo/5': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fdinfo/142': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/fdinfo/145': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/net': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/uts': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/ipc': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/pid': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/pid_for_children': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/user': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/mnt': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/cgroup': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/time': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ns/time_for_children': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/arp': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/dev': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/raw': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/tcp': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/udp': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/icmp': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/igmp': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/raw6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/snmp': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/stat/rt_cache': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/stat/arp_cache': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/stat/ndisc_cache': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/tcp6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/udp6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/unix': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/vlan/config': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/icmp6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/igmp6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ptype': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/route': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/snmp6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/packet': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/psched': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/netlink': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/netstat': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/rt_acct': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/udplite': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/anycast6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/fib_trie': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/if_inet6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/mcfilter': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/rt_cache': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/sockstat': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/tls_stat': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/udplite6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/wireless': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/connector': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/dev_mcast': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/dev_snmp6/lo': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/dev_snmp6/ens1': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/dev_snmp6/eth0': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/dev_snmp6/docker0': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ip_mr_vif': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/mcfilter6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/netfilter/nf_log': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/protocols': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/rt6_stats': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/sockstat6': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/xfrm_stat': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ip6_mr_vif': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ipv6_route': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ip_mr_cache': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/fib_triestat': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ip6_mr_cache': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/softnet_stat': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ip6_flowlabel': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ip_tables_names': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ip_tables_matches': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/net/ip_tables_targets': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/environ': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/auxv': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/status': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/personality': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/limits': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/sched': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/autogroup': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/timens_offsets': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/comm': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/syscall': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/cmdline': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/stat': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/statm': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/maps': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/numa_maps': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/mem': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/cwd': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/root': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/exe': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/mounts': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/mountinfo': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/mountstats': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/clear_refs': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/smaps': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/smaps_rollup': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/pagemap': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/current': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/prev': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/exec': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/fscreate': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/keycreate': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/sockcreate': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/smack/current': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/apparmor/current': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/apparmor/prev': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/attr/apparmor/exec': Permission denied
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/wchan': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/stack': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/schedstat': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/latency': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/cpuset': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/cgroup': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/oom_score': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/oom_adj': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/oom_score_adj': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/loginuid': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/sessionid': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/coredump_filter': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/io': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/uid_map': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/gid_map': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/projid_map': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/setgroups': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/timers': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/timerslack_ns': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/patch_state': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ksm_merging_pages': Operation not permitted
+rm: cannot remove '/tmp/tmp.KYA7IEBulf/proc/6741/ksm_stat': Operation not permitted
