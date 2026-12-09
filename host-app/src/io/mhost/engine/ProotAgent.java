@@ -38,12 +38,19 @@ public final class ProotAgent implements Agent {
         this.ctx = ctx;
         this.rt = rt;
         this.sink = sink;
+        this.dshInstalled = detectDsh();
+    }
+
+    /** dsh 是否已装：以文件系统为准（重启引擎不丢）。 */
+    private boolean detectDsh() {
+        return new File(rt.rootfsDir(),
+                "usr/local/lib/node_modules/@deepseek-ai/dsh/package.json").exists();
     }
 
     @Override
     public void hello(String id) {
         result(id, Json.obj(
-                "version", "0.2.0-walk",
+                "version", "0.3.1-walk",
                 "engine", "proot",
                 "protocol", 1,
                 "rootfs", "rootfs-arm64-0.2.0",
@@ -113,19 +120,31 @@ public final class ProotAgent implements Agent {
         }
         new Thread(() -> {
             try {
-                event("log", "npm install 开始（npmmirror）");
+                event("engine.log", "npm install @deepseek-ai/dsh@"
+                        + RuntimeManager.DSH_VERSION + "（npmmirror）… 3–10 分钟，期间可切后台");
                 String[] argv = {"npm", "install", "-g",
                         "@deepseek-ai/dsh@" + RuntimeManager.DSH_VERSION,
-                        "--no-audit", "--no-fund"};
-                RunResult r = runInProot(argv, 30 * 60_000L);
+                        "--no-audit", "--no-fund", "--loglevel", "info"};
+                final int[] lines = {0};
+                RunResult r = runInProot(argv, 30 * 60_000L, line -> {
+                    if (line == null || line.isEmpty()) return;
+                    lines[0]++;
+                    // 每 10 行透传一次，既能看到心跳又不刷屏
+                    if (lines[0] % 10 == 1) {
+                        event("engine.log", line.length() > 200 ? line.substring(0, 200) + "…" : line);
+                    }
+                });
                 if (r.code == 0) {
                     dshInstalled = true;
-                    event("log", "dsh 安装完成");
-                    result(id, Json.obj("ok", true, "output", tail(r.output, 400)));
+                    event("engine.log", "dsh 安装完成（exit 0，共 " + lines[0] + " 行输出）");
+                    result(id, Json.obj("ok", true, "lines", lines[0],
+                            "output", tail(r.output, 600)));
                 } else {
-                    error(id, "install_failed", tail(r.output, 400));
+                    event("engine.log", "dsh 安装失败 exit=" + r.code);
+                    error(id, "install_failed", tail(r.output, 600));
                 }
             } catch (Exception e) {
+                event("engine.log", "dsh 安装异常：" + e);
                 error(id, "install_failed", String.valueOf(e));
             } finally {
                 installing.set(false);
@@ -165,6 +184,11 @@ public final class ProotAgent implements Agent {
     }
 
     private RunResult runInProot(String[] argv, long timeoutMs) throws Exception {
+        return runInProot(argv, timeoutMs, null);
+    }
+
+    private RunResult runInProot(String[] argv, long timeoutMs,
+                                 java.util.function.Consumer<String> onLine) throws Exception {
         File nativeDir = new File(rt.nativeLibDir());
         String[] cmd = ProotCommand.build(
                 nativeDir.getAbsolutePath() + "/libproot.so",
@@ -188,6 +212,12 @@ public final class ProotAgent implements Agent {
             String line;
             while ((line = br.readLine()) != null) {
                 out.append(line).append('\n');
+                if (onLine != null) {
+                    try {
+                        onLine.accept(line);
+                    } catch (Exception ignored) {
+                    }
+                }
             }
         }
         long deadline = System.currentTimeMillis() + timeoutMs;
