@@ -30,14 +30,20 @@ jobs:
 
       - name: Commit failure log
         if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          tail -300 build/build.log > FAILURE.log || true
-          git config user.name "mhost-bot"
-          git config user.email "bot@mhost.local"
-          git add -f FAILURE.log
-          git commit -m "ci: failure log $(date -u +%FT%TZ)" || true
-          git push || true
+          tail -300 build/build.log > FAILURE.log || echo no-log > FAILURE.log
+          B64=$(base64 -w0 FAILURE.log)
+          if curl -sf -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/contents/FAILURE.log" > /tmp/old.json; then
+            OLD_SHA=$(grep -o '"sha": *"[^"]*"' /tmp/old.json | head -1 | cut -d'"' -f4)
+            JSON="{\"message\":\"failure log\",\"content\":\"$B64\",\"sha\":\"$OLD_SHA\",\"branch\":\"main\"}"
+          else
+            JSON="{\"message\":\"failure log\",\"content\":\"$B64\",\"branch\":\"main\"}"
+          fi
+          curl -s -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -d "$JSON" "https://api.github.com/repos/${{ github.repository }}/contents/FAILURE.log"
+          echo committed
 
       - name: Verify runtime pack
         run: |
@@ -46,14 +52,20 @@ jobs:
 
       - name: Commit verify log
         if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          tail -200 build/verify.log > VERIFY.log || true
-          git config user.name mhost-bot
-          git config user.email bot@mhost.local
-          git add -f VERIFY.log
-          git commit -m ci: verify failure log || true
-          git push || true
+          tail -200 build/verify.log > VERIFY.log || echo verify-log-missing > VERIFY.log
+          B64=$(base64 -w0 VERIFY.log)
+          if curl -sf -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/contents/VERIFY.log" > /tmp/oldv.json; then
+            OLD_SHA=$(grep -o '"sha": *"[^"]*"' /tmp/oldv.json | head -1 | cut -d'"' -f4)
+            JSON="{\"message\":\"verify log\",\"content\":\"$B64\",\"sha\":\"$OLD_SHA\",\"branch\":\"main\"}"
+          else
+            JSON="{\"message\":\"verify log\",\"content\":\"$B64\",\"branch\":\"main\"}"
+          fi
+          curl -s -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -d "$JSON" "https://api.github.com/repos/${{ github.repository }}/contents/VERIFY.log"
+          echo committed
 
       - uses: actions/upload-artifact@v4
         with:
