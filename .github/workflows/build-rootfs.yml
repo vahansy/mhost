@@ -41,7 +41,19 @@ jobs:
 
       - name: Verify runtime pack
         run: |
-          bash runtime/verify-rootfs.sh build/rootfs-arm64-*.tar.zst
+          set -o pipefail
+          bash runtime/verify-rootfs.sh build/rootfs-arm64-*.tar.zst 2>&1 | tee build/verify.log
+
+      - name: Commit verify log
+        if: failure()
+        run: |
+          set -e
+          tail -200 build/verify.log > VERIFY.log || true
+          git config user.name mhost-bot
+          git config user.email bot@mhost.local
+          git add -f VERIFY.log
+          git commit -m ci: verify failure log || true
+          git push || true
 
       - uses: actions/upload-artifact@v4
         with:
