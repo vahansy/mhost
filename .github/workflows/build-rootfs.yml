@@ -6,6 +6,9 @@ on:
     tags:
       - "rootfs-*"
 
+permissions:
+  contents: write
+
 jobs:
   rootfs:
     # GitHub-hosted arm64 runner; requires a public repository.
@@ -17,12 +20,24 @@ jobs:
       - name: Install host deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y zstd
+          sudo apt-get install -y zstd zsync
 
       - name: Build runtime pack
         run: |
-          bash runtime/build-rootfs.sh
-          ls -lh build/rootfs-arm64-*
+          set -o pipefail
+          mkdir -p build
+          bash runtime/build-rootfs.sh 2>&1 | tee build/build.log
+
+      - name: Commit failure log
+        if: failure()
+        run: |
+          set -e
+          tail -300 build/build.log > FAILURE.log || true
+          git config user.name "mhost-bot"
+          git config user.email "bot@mhost.local"
+          git add -f FAILURE.log
+          git commit -m "ci: failure log $(date -u +%FT%TZ)" || true
+          git push || true
 
       - name: Verify runtime pack
         run: |
