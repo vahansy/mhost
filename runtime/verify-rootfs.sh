@@ -27,6 +27,6 @@ echo "==> smoke: node under proot"
 sudo mount -t proc proc "$TMP/proc" 2>/dev/null || true
 sudo chroot "$TMP" /usr/local/bin/proot -0 -r / -w / \
   -b /proc -b /dev -b /sys \
-  /usr/local/bin/node -e 'console.log("node-in-proot", process.version, process.arch); console.log("dsh", require("@deepseek-ai/dsh/package.json").version)'
+  /usr/local/bin/node -e 'console.log("node-in-proot", process.version, process.arch); console.log("dsh", require("/usr/local/lib/node_modules/@deepseek-ai/dsh/package.json").version)'
 
 echo OK
