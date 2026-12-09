@@ -1,5 +1,4 @@
-# Push workspace files to GitHub via Contents API (github.com is blocked here,
-# api.github.com is reachable). Token read from a restricted file, never echoed.
+# Push workspace files to GitHub via Contents API (upsert: fetch sha when file exists).
 [CmdletBinding()]
 param(
     [string]$Repo = "vahansy/mhost",
@@ -33,11 +32,14 @@ $fail = 0
 foreach ($f in $all) {
     $rel = $f.FullName.Substring($Root.Length + 1).Replace('\', '/')
     $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
-    $body = @{
-        message = "add $rel"
-        content = $b64
-        branch  = $Branch
-    } | ConvertTo-Json -Compress
+    $sha = $null
+    try {
+        $existing = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/contents/$rel`?ref=$Branch" -Headers $headers
+        if ($existing.sha) { $sha = $existing.sha }
+    } catch { <# not present: create #> }
+    $obj = @{ message = "update $rel"; content = $b64; branch = $Branch }
+    if ($sha) { $obj.sha = $sha }
+    $body = $obj | ConvertTo-Json -Compress
     try {
         Invoke-RestMethod -Method Put -Uri "https://api.github.com/repos/$Repo/contents/$rel" `
             -Headers $headers -Body ([Text.Encoding]::UTF8.GetBytes($body)) `
@@ -45,11 +47,10 @@ foreach ($f in $all) {
         Write-Host "OK   $rel"
         $ok++
     } catch {
-        $msg = $_.Exception.Message
-        Write-Host "FAIL $rel : $msg"
+        Write-Host "FAIL $rel : $($_.Exception.Message)"
         $fail++
     }
-    Start-Sleep -Milliseconds 120
+    Start-Sleep -Milliseconds 150
 }
 Write-Host "uploaded=$ok failed=$fail"
 if ($fail -gt 0) { exit 1 }
