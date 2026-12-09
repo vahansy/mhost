@@ -1,4 +1,4 @@
-name: build-rootfs
+﻿name: build-rootfs
 
 on:
   workflow_dispatch:
@@ -56,7 +56,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          tail -200 build/verify.log > VERIFY.log || echo verify-log-missing > VERIFY.log
+          tail -1500 build/verify.log > VERIFY.log || echo verify-log-missing > VERIFY.log
           B64=$(base64 -w0 VERIFY.log)
           if curl -sf -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/contents/VERIFY.log" > /tmp/oldv.json; then
             OLD_SHA=$(grep -o '"sha": *"[^"]*"' /tmp/oldv.json | head -1 | cut -d'"' -f4)
