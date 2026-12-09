@@ -20,6 +20,15 @@ import org.json.JSONObject;
 
 import io.mhost.host.runtime.RuntimeManager;
 
+import java.io.BufferedInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -248,8 +257,8 @@ public class MainActivity extends Activity implements EngineBus.Listener {
         row0.setOrientation(LinearLayout.HORIZONTAL);
         row0.setPadding(0, dp(10), 0, 0);
         row0.addView(button("导入rootfs", 0xFF1B2A33, ACCENT, v -> importRootfs()));
-        row0.addView(button("健康检查", 0xFF21262D, INK, v -> healthCheck()));
-        row0.addView(button("装dsh", 0xFF21262D, INK, v -> installDsh()));
+        row0.addView(button("下载rootfs", 0xFF1B2A33, ACCENT, v -> downloadRootfs()));
+        row0.addView(button("设置URL", 0xFF21262D, INK, v -> setRootfsUrl()));
         wrap.addView(row0);
 
         LinearLayout row1 = new LinearLayout(this);
@@ -384,6 +393,118 @@ public class MainActivity extends Activity implements EngineBus.Listener {
                 runOnUiThread(() -> appendLog("拷贝失败：" + t));
             }
         }, "copy-rootfs").start();
+    }
+
+    private void downloadRootfs() {
+        String url = runtime.rootfsUrl();
+        EngineBus.log("用户操作 · 在线下载 rootfs\nURL: " + url);
+        if (url.startsWith("http://")) {
+            appendLog("警告：URL 是 http 明文，建议 https");
+        }
+        File dest = new File(getFilesDir(), RuntimeManager.ROOTFS_NAME);
+        new Thread(() -> {
+            try {
+                HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
+                conn.setInstanceFollowRedirects(true);
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(30000);
+                int code = conn.getResponseCode();
+                if (code != 200) {
+                    runOnUiThread(() -> appendLog("下载失败：HTTP " + code));
+                    conn.disconnect();
+                    return;
+                }
+                long total = conn.getContentLength();
+                InputStream in = new BufferedInputStream(conn.getInputStream(), 1 << 16);
+                FileOutputStream out = new FileOutputStream(dest);
+                byte[] buf = new byte[1 << 16];
+                long read = 0;
+                int n;
+                int lastPct = -1;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                    read += n;
+                    if (total > 0) {
+                        int pct = (int) (read * 100 / total);
+                        if (pct / 5 > lastPct / 5) {
+                            lastPct = pct;
+                            EngineBus.log("[下载 " + pct + "%] "
+                                    + String.format(Locale.US, "%.1f/%.1f MB",
+                                    read / 1048576.0, total / 1048576.0));
+                        }
+                    }
+                }
+                out.close();
+                in.close();
+                conn.disconnect();
+                EngineBus.log("下载完成 " + String.format(Locale.US, "%.1f MB", read / 1048576.0));
+
+                String want = runtime.rootfsSha().trim();
+                if (!want.isEmpty()) {
+                    String got = RuntimeManager.sha256(dest);
+                    if (!got.equalsIgnoreCase(want)) {
+                        EngineBus.log("sha256 不匹配，已删除下载文件\n期望 " + want + "\n实际 " + got);
+                        //noinspection ResultOfMethodCallIgnored
+                        dest.delete();
+                        runOnUiThread(() -> appendLog("校验失败，请检查「设置URL」里的 sha256"));
+                        return;
+                    }
+                    EngineBus.log("sha256 校验通过");
+                } else {
+                    EngineBus.log("警告：未配置 sha256，跳过完整性校验");
+                }
+                runOnUiThread(() -> doInstall(dest));
+            } catch (Exception e) {
+                runOnUiThread(() -> appendLog("下载异常：" + e.getMessage()));
+            }
+        }, "download-rootfs").start();
+    }
+
+    private void setRootfsUrl() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(16), dp(8), dp(16), 0);
+
+        TextView l1 = new TextView(this);
+        l1.setText("下载 URL");
+        l1.setTextColor(MUTED);
+        l1.setTextSize(11);
+        final android.widget.EditText urlEt = new android.widget.EditText(this);
+        urlEt.setText(runtime.rootfsUrl());
+        urlEt.setTextSize(11);
+        urlEt.setSingleLine(false);
+        urlEt.setMaxLines(3);
+
+        TextView l2 = new TextView(this);
+        l2.setText("sha256（留空则跳过校验）");
+        l2.setTextColor(MUTED);
+        l2.setTextSize(11);
+        l2.setPadding(0, dp(10), 0, 0);
+        final android.widget.EditText shaEt = new android.widget.EditText(this);
+        shaEt.setText(runtime.rootfsSha());
+        shaEt.setTextSize(11);
+        shaEt.setSingleLine(false);
+        shaEt.setMaxLines(3);
+
+        box.addView(l1);
+        box.addView(urlEt);
+        box.addView(l2);
+        box.addView(shaEt);
+
+        new AlertDialog.Builder(this)
+                .setTitle("rootfs 下载设置")
+                .setView(box)
+                .setPositiveButton("保存", (d, w) -> {
+                    runtime.prefs().edit()
+                            .putString("rootfs_url", urlEt.getText().toString().trim())
+                            .putString("rootfs_sha", shaEt.getText().toString().trim())
+                            .apply();
+                    EngineBus.log("设置已保存：url=" + urlEt.getText().toString().trim()
+                            + " sha=" + (shaEt.getText().toString().trim().isEmpty() ? "(空)" : "(已设置)"));
+                    appendLog("下载设置已保存");
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     private void doInstall(File incoming) {
@@ -579,6 +700,6 @@ public class MainActivity extends Activity implements EngineBus.Listener {
     }
 
     static final class BuildConfigVersion {
-        static final String VERSION = "0.2.3-walk";
+        static final String VERSION = "0.2.4-walk";
     }
 }
