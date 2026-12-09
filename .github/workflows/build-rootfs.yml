@@ -67,6 +67,26 @@ jobs:
           curl -s -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -d "$JSON" "https://api.github.com/repos/${{ github.repository }}/contents/VERIFY.log"
           echo committed
 
+      - name: Publish release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          PACK=$(ls build/rootfs-arm64-*.tar.zst)
+          NAME=$(basename "$PACK")
+          TAG="rootfs-$(date -u +%Y%m%d)-$(md5sum "$PACK" | cut -c1-6)"
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+          AUTH="Authorization: Bearer $GH_TOKEN"
+          if curl -sf -H "$AUTH" "$API/releases/tags/$TAG" > /tmp/rel.json; then
+            REL_ID=$(jq -r .id /tmp/rel.json)
+          else
+            curl -sf -X POST -H "$AUTH" -H "Content-Type: application/json" -d "{\"tag_name\":\"$TAG\",\"name\":\"runtime pack $TAG\",\"body\":\"automated rootfs build\"}" "$API/releases" > /tmp/rel.json
+            REL_ID=$(jq -r .id /tmp/rel.json)
+          fi
+          curl -sf -X POST -H "$AUTH" -H "Content-Type: application/octet-stream" --data-binary @"$PACK" "$API/releases/$REL_ID/assets?name=$NAME" > /tmp/up.json
+          echo "download_url: $(jq -r .browser_download_url /tmp/up.json)"
+
       - uses: actions/upload-artifact@v4
         with:
           name: rootfs-arm64
