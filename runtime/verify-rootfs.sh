@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 # Verify a runtime pack on a Linux arm64 host.
@@ -25,8 +25,8 @@ sudo chroot "$TMP" /usr/local/bin/proot --version || true
 
 echo "==> smoke: node under proot"
 sudo mount -t proc proc "$TMP/proc" 2>/dev/null || true
-sudo chroot "$TMP" /usr/local/bin/proot -0 -r "$TMP" \
+sudo chroot "$TMP" /usr/local/bin/proot -0 -r / -w / \
   -b /proc -b /dev -b /sys \
-  /usr/local/bin/node -e 'console.log("node-in-proot", process.version, process.arch)'
+  /usr/local/bin/node -e 'console.log("node-in-proot", process.version, process.arch); console.log("dsh", require("@deepseek-ai/dsh/package.json").version)'
 
 echo OK
