@@ -1,0 +1,300 @@
+Setting up libjansson4:arm64 (2.14-2build2) ...
+Setting up fakeroot (1.33-1) ...
+update-alternatives: using /usr/bin/fakeroot-sysv to provide /usr/bin/fakeroot (fakeroot) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/fakeroot.1.gz because associated file /usr/share/man/man1/fakeroot-sysv.1.gz (of link group fakeroot) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/man1/faked.1.gz because associated file /usr/share/man/man1/faked-sysv.1.gz (of link group fakeroot) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/es/man1/fakeroot.1.gz because associated file /usr/share/man/es/man1/fakeroot-sysv.1.gz (of link group fakeroot) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/es/man1/faked.1.gz because associated file /usr/share/man/es/man1/faked-sysv.1.gz (of link group fakeroot) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/fr/man1/fakeroot.1.gz because associated file /usr/share/man/fr/man1/fakeroot-sysv.1.gz (of link group fakeroot) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/fr/man1/faked.1.gz because associated file /usr/share/man/fr/man1/faked-sysv.1.gz (of link group fakeroot) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/sv/man1/fakeroot.1.gz because associated file /usr/share/man/sv/man1/fakeroot-sysv.1.gz (of link group fakeroot) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/sv/man1/faked.1.gz because associated file /usr/share/man/sv/man1/faked-sysv.1.gz (of link group fakeroot) doesn't exist
+Setting up libpkgconf3:arm64 (1.8.1-2build1) ...
+Setting up rpcsvc-proto (1.4.2-0ubuntu7) ...
+Setting up gcc-13-base:arm64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up make (4.3-4.1build2) ...
+Setting up libmpfr6:arm64 (4.2.1-1build1.1) ...
+Setting up gnupg-l10n (2.4.4-2ubuntu17.6) ...
+Setting up fonts-dejavu-mono (2.37-8) ...
+Setting up libpng16-16t64:arm64 (1.6.43-5ubuntu0.7) ...
+Setting up libmpc3:arm64 (1.3.1-1build1.1) ...
+Setting up libatomic1:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up fonts-dejavu-core (2.37-8) ...
+Setting up pkgconf-bin (1.8.1-2build1) ...
+Setting up libjpeg-turbo8:arm64 (2.1.5-2ubuntu2) ...
+Setting up libdpkg-perl (1.22.6ubuntu6.6) ...
+Setting up libwebp7:arm64 (1.3.2-0.4build3) ...
+Setting up libubsan1:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libhwasan0:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libcrypt-dev:arm64 (1:4.4.36-4build1) ...
+Setting up libasan8:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libtsan2:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libbinutils:arm64 (2.42-4ubuntu2.11) ...
+Setting up libisl23:arm64 (0.26-3build1.1) ...
+Setting up libc-dev-bin (2.39-0ubuntu8.13) ...
+Setting up libalgorithm-diff-xs-perl:arm64 (0.04-8build3) ...
+Setting up readline-common (8.2-4build1) ...
+Setting up libcc1-0:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up liblocale-gettext-perl (1.07-6ubuntu5) ...
+Setting up liblsan0:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libitm1:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libalgorithm-merge-perl (0.08-5) ...
+Setting up gnupg-utils (2.4.4-2ubuntu17.6) ...
+Setting up libctf0:arm64 (2.42-4ubuntu2.11) ...
+Setting up libjpeg8:arm64 (8c-2ubuntu11) ...
+Setting up manpages-dev (6.7-2) ...
+Setting up cpp-13-aarch64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up fontconfig-config (2.15.0-1.1ubuntu2) ...
+Setting up pkgconf:arm64 (1.8.1-2build1) ...
+Setting up libtalloc-dev:arm64 (2.4.2-1build2) ...
+Setting up cpp-aarch64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up libgprofng0:arm64 (2.42-4ubuntu2.11) ...
+Setting up libfreetype6:arm64 (2.13.2+dfsg-1ubuntu0.2) ...
+Setting up pkg-config:arm64 (1.8.1-2build1) ...
+Setting up libreadline8t64:arm64 (8.2-4build1) ...
+Setting up libgcc-13-dev:arm64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libtiff6:arm64 (4.5.1+git230720-4ubuntu2.7) ...
+Setting up gpgconf (2.4.4-2ubuntu17.6) ...
+Setting up libc6-dev:arm64 (2.39-0ubuntu8.13) ...
+Setting up libfontconfig1:arm64 (2.15.0-1.1ubuntu2) ...
+Setting up gpg (2.4.4-2ubuntu17.6) ...
+Setting up libstdc++-13-dev:arm64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gpg-agent (2.4.4-2ubuntu17.6) ...
+Setting up cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gpgsm (2.4.4-2ubuntu17.6) ...
+Setting up binutils-aarch64-linux-gnu (2.42-4ubuntu2.11) ...
+Setting up binutils (2.42-4ubuntu2.11) ...
+Setting up gcc-13-aarch64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up dpkg-dev (1.22.6ubuntu6.6) ...
+Setting up dirmngr (2.4.4-2ubuntu17.6) ...
+Setting up gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up keyboxd (2.4.4-2ubuntu17.6) ...
+Setting up cpp (4:13.2.0-7ubuntu1) ...
+Setting up gnupg (2.4.4-2ubuntu17.6) ...
+Setting up g++-13-aarch64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gcc-aarch64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up g++-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gpg-wks-client (2.4.4-2ubuntu17.6) ...
+Setting up gcc (4:13.2.0-7ubuntu1) ...
+Setting up g++-aarch64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up g++ (4:13.2.0-7ubuntu1) ...
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/c++.1.gz because associated file /usr/share/man/man1/g++.1.gz (of link group c++) doesn't exist
+Setting up build-essential (12.10ubuntu1) ...
+Setting up libheif1:arm64 (1.17.6-1ubuntu4.11) ...
+Setting up libgd3:arm64 (2.3.3-9ubuntu5) ...
+Setting up libc-devtools (2.39-0ubuntu8.13) ...
+Setting up libheif-plugin-aomdec:arm64 (1.17.6-1ubuntu4.11) ...
+Setting up libheif-plugin-aomenc:arm64 (1.17.6-1ubuntu4.11) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+Cloning into '/tmp/proot'...
+make: Entering directory '/tmp/proot/src'
+  CC	cli/note.o
+  CC	execve/enter.o
+./execve/enter.c: In function ‘extract_loader’:
+./execve/enter.c:571:5: warning: ‘talloc_autofree_context’ is deprecated [-Wdeprecated-declarations]
+  571 |     loader_path = talloc_strdup(talloc_autofree_context(), path);
+      |     ^~~~~~~~~~~
+In file included from ./execve/enter.c:28:
+/usr/include/talloc.h:1071:7: note: declared here
+ 1071 | void *talloc_autofree_context(void) _DEPRECATED_;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+  CC	execve/exit.o
+  CC	execve/shebang.o
+  CC	execve/elf.o
+  CC	execve/ldso.o
+  CC	execve/auxv.o
+  CC	path/binding.o
+  CC	path/glue.o
+./path/glue.c: In function ‘set_placeholder_destructor’:
+./path/glue.c:75:5: warning: ‘talloc_autofree_context’ is deprecated [-Wdeprecated-declarations]
+   75 |     autofreed = talloc_autofree_context();
+      |     ^~~~~~~~~
+In file included from ./path/glue.c:31:
+/usr/include/talloc.h:1071:7: note: declared here
+ 1071 | void *talloc_autofree_context(void) _DEPRECATED_;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+  CC	path/canon.o
+  CC	path/proc.o
+./path/proc.c: In function ‘readlink_proc’:
+./path/proc.c:101:25: warning: ‘__builtin_strncpy’ specified bound depends on the length of the source argument [-Wstringop-truncation]
+  101 |                         strncpy(result, string, status + 1);    \
+      |                         ^~~~~~~
+./path/proc.c:107:9: note: in expansion of macro ‘SUBSTITUTE’
+  107 |         SUBSTITUTE(exe, known_tracee->exe);
+      |         ^~~~~~~~~~
+./path/proc.c:97:34: note: length computed here
+   97 |                         status = strlen(string);                \
+      |                                  ^~~~~~~~~~~~~~
+./path/proc.c:107:9: note: in expansion of macro ‘SUBSTITUTE’
+  107 |         SUBSTITUTE(exe, known_tracee->exe);
+      |         ^~~~~~~~~~
+./path/proc.c:101:25: warning: ‘__builtin_strncpy’ specified bound depends on the length of the source argument [-Wstringop-truncation]
+  101 |                         strncpy(result, string, status + 1);    \
+      |                         ^~~~~~~
+./path/proc.c:108:9: note: in expansion of macro ‘SUBSTITUTE’
+  108 |         SUBSTITUTE(cwd, known_tracee->fs->cwd);
+      |         ^~~~~~~~~~
+./path/proc.c:97:34: note: length computed here
+   97 |                         status = strlen(string);                \
+      |                                  ^~~~~~~~~~~~~~
+./path/proc.c:108:9: note: in expansion of macro ‘SUBSTITUTE’
+  108 |         SUBSTITUTE(cwd, known_tracee->fs->cwd);
+      |         ^~~~~~~~~~
+  CC	path/temp.o
+  CC	syscall/syscall.o
+./path/temp.c: In function ‘get_temp_directory’:
+./path/temp.c:41:5: warning: ‘talloc_autofree_context’ is deprecated [-Wdeprecated-declarations]
+   41 |     temp_directory = talloc_strdup(talloc_autofree_context(), tmp);
+      |     ^~~~~~~~~~~~~~
+In file included from ./path/temp.c:9:
+/usr/include/talloc.h:1071:7: note: declared here
+ 1071 | void *talloc_autofree_context(void) _DEPRECATED_;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+./path/temp.c: In function ‘create_temp_name’:
+./path/temp.c:293:9: warning: ‘talloc_autofree_context’ is deprecated [-Wdeprecated-declarations]
+  293 |         context = talloc_autofree_context();
+      |         ^~~~~~~
+/usr/include/talloc.h:1071:7: note: declared here
+ 1071 | void *talloc_autofree_context(void) _DEPRECATED_;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+  CC	syscall/chain.o
+  CC	syscall/enter.o
+  CC	syscall/exit.o
+  CC	syscall/sysnum.o
+  CC	syscall/socket.o
+  CC	syscall/heap.o
+./syscall/socket.c: In function ‘translate_socketcall_enter’:
+./syscall/socket.c:154:5: warning: ‘__builtin_strncpy’ output may be truncated copying 108 bytes from a string of length 4095 [-Wstringop-truncation]
+  154 |     strncpy(sockaddr.sun_path, host_path, sizeof_path);
+      |     ^
+  CC	syscall/rlimit.o
+  CC	tracee/tracee.o
+  CC	tracee/reg.o
+  CC	tracee/event.o
+  CC	ptrace/ptrace.o
+./ptrace/ptrace.c: In function ‘translate_ptrace_exit’:
+./ptrace/ptrace.c:429:17: warning: ‘convert_user_regs_struct’ accessing 4 bytes in a region of size 0 [-Wstringop-overflow=]
+  429 |                 convert_user_regs_struct(true,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  430 |                                          (uint64_t *) &
+      |                                          ~~~~~~~~~~~~~~
+  431 |                                          buffer.regs, regs32);
+      |                                          ~~~~~~~~~~~~~~~~~~~~
+./ptrace/ptrace.c:429:17: note: referencing argument 3 of type ‘uint32_t[0]’ {aka ‘unsigned int[]’}
+In file included from ./ptrace/ptrace.c:33:
+./ptrace/user.h:49:20: note: in a call to function ‘convert_user_regs_struct’
+   49 | static inline void convert_user_regs_struct(bool reverse UNUSED,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~
+  CC	ptrace/user.o
+  CC	ptrace/wait.o
+  CC	extension/kompat/kompat.o
+  CC	extension/fake_id0/fake_id0.o
+./extension/kompat/kompat.c: In function ‘parse_utsname’:
+./extension/kompat/kompat.c:999:9: warning: ‘__builtin_strncpy’ specified bound depends on the length of the source argument [-Wstringop-truncation]
+  999 |         strncpy(config->utsname.release, string, length);
+      |         ^
+In file included from ./extension/kompat/kompat.c:35:
+./extension/kompat/kompat.c:998:22: note: length computed here
+  998 |         length = MIN(strlen(string), sizeof(config->utsname.release) - 1);
+      |                      ^
+  CC	extension/link2symlink/link2symlink.o
+  CC	extension/portmap/portmap.o
+./extension/link2symlink/link2symlink.c: In function ‘decrement_link_count’:
+./extension/link2symlink/link2symlink.c:229:9: warning: ‘__builtin___strncpy_chk’ specified bound depends on the length of the source argument [-Wstringop-truncation]
+  229 |         strncpy(new_final, final, strlen(final) - 4);
+      |         ^
+./extension/link2symlink/link2symlink.c:229:35: note: length computed here
+  229 |         strncpy(new_final, final, strlen(final) - 4);
+      |                                   ^~~~~~~~~~~~~
+./extension/link2symlink/link2symlink.c:230:53: warning: ‘%04d’ directive output may be truncated writing between 4 and 10 bytes into a region of size 5 [-Wformat-truncation=]
+  230 |         snprintf(new_final + strlen(final) - 4, 5, "%04d", link_count);
+      |                                                     ^~~~
+./extension/link2symlink/link2symlink.c:230:52: note: directive argument in the range [1, 2147483646]
+  230 |         snprintf(new_final + strlen(final) - 4, 5, "%04d", link_count);
+      |                                                    ^~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from ./extension/link2symlink/link2symlink.c:1:
+In function ‘snprintf’,
+    inlined from ‘decrement_link_count’ at ./extension/link2symlink/link2symlink.c:230:2:
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 5 and 11 bytes into a destination of size 5
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+./extension/link2symlink/link2symlink.c: In function ‘move_and_symlink_path’:
+./extension/link2symlink/link2symlink.c:148:9: warning: ‘__builtin___strncpy_chk’ specified bound depends on the length of the source argument [-Wstringop-truncation]
+  148 |         strncpy(new_final, final, strlen(final) - 4);
+      |         ^
+./extension/link2symlink/link2symlink.c:148:35: note: length computed here
+  148 |         strncpy(new_final, final, strlen(final) - 4);
+      |                                   ^~~~~~~~~~~~~
+./extension/link2symlink/link2symlink.c:149:53: warning: ‘%04d’ directive output may be truncated writing between 4 and 11 bytes into a region of size 5 [-Wformat-truncation=]
+  149 |         snprintf(new_final + strlen(final) - 4, 5, "%04d", link_count);
+      |                                                     ^~~~
+./extension/link2symlink/link2symlink.c:149:52: note: directive argument in the range [-2147483647, 2147483647]
+  149 |         snprintf(new_final + strlen(final) - 4, 5, "%04d", link_count);
+      |                                                    ^~~~~~
+In function ‘snprintf’,
+    inlined from ‘move_and_symlink_path’ at ./extension/link2symlink/link2symlink.c:149:2:
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 5 and 12 bytes into a destination of size 5
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+  CC	extension/portmap/map.o
+  CC	loader/loader.o
+  CC	loader/assembly.o
+In file included from ./loader/loader.c:45:
+./loader/loader.c: In function ‘_start’:
+./loader/assembly-arm64.h:31:9: warning: listing the stack pointer register ‘sp’ in a clobber list is deprecated [-Wdeprecated]
+   31 |         asm volatile (                                          \
+      |         ^~~
+./loader/loader.c:269:21: note: in expansion of macro ‘BRANCH’
+  269 |                     BRANCH(stmt->start.stack_pointer,
+      |                     ^~~~~~
+./loader/assembly-arm64.h:31:9: note: the value of the stack pointer after an ‘asm’ statement must be the same as it was before the statement
+   31 |         asm volatile (                                          \
+      |         ^~~
+./loader/loader.c:269:21: note: in expansion of macro ‘BRANCH’
+  269 |                     BRANCH(stmt->start.stack_pointer,
+      |                     ^~~~~~
+  LD	loader/loader
+  GEN	build.h
+  CC	cli/cli.o
+  CC	cli/proot.o
+./cli/proot.c: In function ‘handle_option_V’:
+./cli/proot.c:246:9: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  246 |         write(1, &_binary_licenses_start, size);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC	execve/aoxp.o
+  CC	path/path.o
+  CC	syscall/seccomp.o
+  CC	tracee/mem.o
+  CC	extension/extension.o
+  GEN	loader/loader-wrapped.o
+  LD	proot
+rm .check_seccomp_filter.o .check_process_vm.o loader.elf .check_seccomp_filter .check_process_vm
+make: Leaving directory '/tmp/proot/src'
+==> cleanup
+==> pack
+tar: ./etc/security/opasswd: Cannot open: Permission denied
+tar: ./etc/shadow: Cannot open: Permission denied
+tar: ./etc/gshadow: Cannot open: Permission denied
+tar: ./etc/ssl/private: Cannot open: Permission denied
+tar: ./etc/gshadow-: Cannot open: Permission denied
+tar: ./etc/.pwd.lock: Cannot open: Permission denied
+tar: ./var/log/btmp: Cannot open: Permission denied
+tar: ./var/cache/apt/archives/lock: Cannot open: Permission denied
+tar: ./var/cache/apt/archives/partial: Cannot open: Permission denied
+tar: ./var/cache/ldconfig: Cannot open: Permission denied
+tar: ./var/cache/debconf/passwords.dat: Cannot open: Permission denied
+tar: ./var/lib/dpkg/lock-frontend: Cannot open: Permission denied
+tar: ./var/lib/dpkg/triggers/Lock: Cannot open: Permission denied
+tar: ./var/lib/dpkg/lock: Cannot open: Permission denied
+tar: ./root: Cannot open: Permission denied
+tar: Exiting with failure status due to previous errors
