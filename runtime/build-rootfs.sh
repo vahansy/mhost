@@ -82,6 +82,9 @@ $SUDO chroot "$ROOTFS" /usr/bin/env bash -lc '
 '
 
 echo "==> cleanup"
+$SUDO chroot "$ROOTFS" /usr/bin/env DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq \
+  build-essential libtalloc-dev libseccomp-dev pkg-config uthash-dev || true
+$SUDO chroot "$ROOTFS" /usr/bin/env DEBIAN_FRONTEND=noninteractive apt-get autoremove -y -qq || true
 $SUDO chroot "$ROOTFS" /usr/bin/env apt-get clean
 $SUDO rm -rf "$ROOTFS/var/lib/apt/lists/"* "$ROOTFS/tmp/"* "$ROOTFS/usr/share/doc/"*
 $SUDO rm -f "$ROOTFS/etc/resolv.conf"
@@ -103,8 +106,8 @@ cat > "$MANIFEST" <<EOF
 }
 EOF
 
-TARBALL="$OUT/rootfs-arm64-${PACK_VERSION}.tar.zst"
-tar --zstd --numeric-owner --exclude=./root --exclude=./etc/shadow --exclude=./etc/gshadow --exclude=./etc/gshadow- --exclude=./etc/passwd- --exclude=./etc/.pwd.lock --exclude=./etc/security/opasswd --exclude=./etc/ssl/private --exclude=./var/log/btmp --exclude=./var/log/wtmp --exclude=./var/log/lastlog --exclude=./var/cache/apt/archives/lock --exclude=./var/cache/apt/archives/partial --exclude=./var/cache/ldconfig --exclude=./var/cache/debconf/passwords.dat --exclude=./var/lib/dpkg/lock* --exclude=./var/lib/dpkg/triggers -cf "$TARBALL" -C "$ROOTFS" .
+TARBALL="$OUT/rootfs-arm64-${PACK_VERSION}.tar.gz"
+tar --numeric-owner --exclude=./root --exclude=./etc/shadow --exclude=./etc/gshadow --exclude=./etc/gshadow- --exclude=./etc/passwd- --exclude=./etc/.pwd.lock --exclude=./etc/security/opasswd --exclude=./etc/ssl/private --exclude=./var/log/btmp --exclude=./var/log/wtmp --exclude=./var/log/lastlog --exclude=./var/cache/apt/archives/lock --exclude=./var/cache/apt/archives/partial --exclude=./var/cache/ldconfig --exclude=./var/cache/debconf/passwords.dat --exclude=./var/lib/dpkg/lock* --exclude=./var/lib/dpkg/triggers -cf - -C "$ROOTFS" . | gzip -1 > "$TARBALL"
 SHA="$(sha256sum "$TARBALL" | awk '{print $1}')"
 SIZE="$(stat -c%s "$TARBALL")"
 python3 - "$MANIFEST" "$SHA" "$SIZE" <<'PY'
