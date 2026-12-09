@@ -48,7 +48,7 @@ jobs:
       - name: Verify runtime pack
         run: |
           set -o pipefail
-          bash runtime/verify-rootfs.sh build/rootfs-arm64-*.tar.zst 2>&1 | tee build/verify.log
+          bash runtime/verify-rootfs.sh build/rootfs-arm64-*.tar.gz 2>&1 | tee build/verify.log
 
       - name: Commit verify log
         if: failure()
@@ -73,7 +73,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          PACK=$(ls build/rootfs-arm64-*.tar.zst)
+          PACK=$(ls build/rootfs-arm64-*.tar.gz)
           NAME=$(basename "$PACK")
           TAG="rootfs-$(date -u +%Y%m%d)-$(md5sum "$PACK" | cut -c1-6)"
           API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
@@ -91,6 +91,6 @@ jobs:
         with:
           name: rootfs-arm64
           path: |
-            build/rootfs-arm64-*.tar.zst
+            build/rootfs-arm64-*.tar.gz
             build/rootfs-arm64-*.manifest.json
           retention-days: 30
