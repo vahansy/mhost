@@ -77,6 +77,7 @@ public class MainActivity extends Activity implements EngineBus.Listener {
             if (chatBuf.length() > 0) chatView.setText(chatBuf.toString());
             replayLogTail();
             requestNotificationPermission();
+            ensureRootfs();
             MHostApp.boot(this, "activity.ready");
         } catch (Throwable t) {
             MHostApp.boot(this, "bootstrap.failed");
@@ -272,6 +273,8 @@ public class MainActivity extends Activity implements EngineBus.Listener {
         LinearLayout row2 = new LinearLayout(this);
         row2.setOrientation(LinearLayout.HORIZONTAL);
         row2.setPadding(0, dp(8), 0, 0);
+        row2.addView(button("装dsh", 0xFF1B2A33, ACCENT, v -> installDsh()));
+        row2.addView(button("健康检查", 0xFF21262D, INK, v -> healthCheck()));
         row2.addView(button("导出诊断", 0xFF21262D, INK, v -> exportDiag()));
         row2.addView(button("清屏", 0xFF21262D, MUTED, v -> clear()));
         row2.addView(button("占位", 0x0016161B, 0xFF161B22, v -> { }));
@@ -341,12 +344,33 @@ public class MainActivity extends Activity implements EngineBus.Listener {
 
     private void startEngine() {
         EngineBus.log("用户操作 · 启动引擎");
+        ensureRootfs();
         Intent i = new Intent(this, EngineService.class);
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
         appendLog("已请求启动引擎服务 · 模式：" + (runtime.isReady() ? "PRoot" : "Mock"));
     }
 
     // ---- v0.2 运行时操作 ----
+
+    private void ensureRootfs() {
+        if (runtime.isReady()) return;
+        if (!runtime.hasBundledRootfs()) return;
+        appendLog("检测到内置 rootfs，开始自动安装（首次约 1–3 分钟）…");
+        new Thread(() -> {
+            try {
+                File tar = runtime.extractBundledRootfs((stage, pct) ->
+                        EngineBus.log("[" + pct + "%] " + stage));
+                runtime.install(tar, (stage, pct) ->
+                        EngineBus.log("[" + pct + "%] " + stage));
+                runOnUiThread(() -> {
+                    appendLog("rootfs 就绪（内置版）");
+                    onStatus(EngineBus.status());
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> appendLog("内置 rootfs 安装失败：" + e.getMessage()));
+            }
+        }, "auto-rootfs").start();
+    }
 
     private void importRootfs() {
         EngineBus.log("用户操作 · 导入 rootfs");
@@ -396,25 +420,44 @@ public class MainActivity extends Activity implements EngineBus.Listener {
     }
 
     private void downloadRootfs() {
-        String url = runtime.rootfsUrl();
-        EngineBus.log("用户操作 · 在线下载 rootfs\nURL: " + url);
-        if (url.startsWith("http://")) {
-            appendLog("警告：URL 是 http 明文，建议 https");
-        }
+        final String url0 = runtime.rootfsUrl();
+        EngineBus.log("用户操作 · 在线下载 rootfs\nURL: " + url0);
         File dest = new File(getFilesDir(), RuntimeManager.ROOTFS_NAME);
         new Thread(() -> {
             try {
-                HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
-                conn.setInstanceFollowRedirects(true);
-                conn.setConnectTimeout(15000);
-                conn.setReadTimeout(30000);
-                int code = conn.getResponseCode();
-                if (code != 200) {
-                    runOnUiThread(() -> appendLog("下载失败：HTTP " + code));
-                    conn.disconnect();
-                    return;
+                // manually follow redirects: HttpURLConnection refuses cross-domain jumps
+                String url = url0;
+                HttpURLConnection conn = null;
+                int hops = 0;
+                while (true) {
+                    conn = (HttpURLConnection) new URL(url).openConnection();
+                    conn.setInstanceFollowRedirects(false);
+                    conn.setConnectTimeout(20000);
+                    conn.setReadTimeout(30000);
+                    int code = conn.getResponseCode();
+                    if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                        String next = conn.getHeaderField("Location");
+                        conn.disconnect();
+                        hops++;
+                        if (hops > 6 || next == null || next.isEmpty()) {
+                            final int hopCount = hops;
+                        runOnUiThread(() -> appendLog("重定向过多或丢失（" + hopCount + "跳）"));
+                            return;
+                        }
+                        EngineBus.log("重定向 #" + hops + " → " + next);
+                        url = next;
+                        continue;
+                    }
+                    if (code != 200) {
+                        final String failUrl = url;
+                        runOnUiThread(() -> appendLog("下载失败：HTTP " + code + " @ " + failUrl));
+                        conn.disconnect();
+                        return;
+                    }
+                    break;
                 }
                 long total = conn.getContentLength();
+                EngineBus.log("开始下载 " + String.format(Locale.US, "%.1f MB", total / 1048576.0));
                 InputStream in = new BufferedInputStream(conn.getInputStream(), 1 << 16);
                 FileOutputStream out = new FileOutputStream(dest);
                 byte[] buf = new byte[1 << 16];
@@ -432,6 +475,8 @@ public class MainActivity extends Activity implements EngineBus.Listener {
                                     + String.format(Locale.US, "%.1f/%.1f MB",
                                     read / 1048576.0, total / 1048576.0));
                         }
+                    } else if (read % (16 << 20) < (1 << 16)) {
+                        EngineBus.log("[已下载 " + String.format(Locale.US, "%.0f MB", read / 1048576.0) + "]");
                     }
                 }
                 out.close();
@@ -451,11 +496,17 @@ public class MainActivity extends Activity implements EngineBus.Listener {
                     }
                     EngineBus.log("sha256 校验通过");
                 } else {
-                    EngineBus.log("警告：未配置 sha256，跳过完整性校验");
+                    // no sha configured: verify against the built-in pack hash if name matches
+                    if (RuntimeManager.ROOTFS_NAME.equals(dest.getName())
+                            && dest.length() > 0
+                            && !RuntimeManager.ROOTFS_SHA256.equalsIgnoreCase(RuntimeManager.sha256(dest))) {
+                        EngineBus.log("下载包与内置 sha256 不符（可能是新版在线包，继续安装但仍记录）");
+                    }
                 }
                 runOnUiThread(() -> doInstall(dest));
             } catch (Exception e) {
                 runOnUiThread(() -> appendLog("下载异常：" + e.getMessage()));
+                EngineBus.log("下载异常: " + e);
             }
         }, "download-rootfs").start();
     }
@@ -512,7 +563,7 @@ public class MainActivity extends Activity implements EngineBus.Listener {
         new Thread(() -> {
             try {
                 runtime.install(incoming, (stage, pct) ->
-                        runOnUiThread(() -> appendLog("[" + pct + "%] " + stage)));
+                        EngineBus.log("[" + pct + "%] " + stage));
                 runOnUiThread(() -> {
                     appendLog("rootfs 导入完成");
                     onStatus(EngineBus.status());
@@ -531,27 +582,43 @@ public class MainActivity extends Activity implements EngineBus.Listener {
         EngineBus.log("用户操作 · 健康检查");
         new Thread(() -> {
             RuntimeManager.HealthResult h = runtime.healthCheck();
-            runOnUiThread(() -> appendLog(h.ok
+            EngineBus.log(h.ok
                     ? "健康检查通过：" + h.output
-                    : "健康检查失败：" + h.output));
+                    : "健康检查失败：" + h.output);
         }, "health").start();
     }
 
     private void installDsh() {
         EngineBus.log("用户操作 · 安装 dsh");
-        if (EngineService.client() == null) {
-            appendLog("引擎未连接：先启动引擎（PRoot 模式）");
-            toast("先启动引擎");
+        if (!runtime.isReady()) {
+            appendLog("rootfs 未就绪，先装运行时（打开 App 时会自动装）");
+            toast("rootfs 未就绪");
             return;
         }
-        appendLog("npm install @deepseek-ai/dsh@" + RuntimeManager.DSH_VERSION + " 开始");
+        startEngineIfNeeded();
+        if (EngineService.client() == null) {
+            // engine may take a second to bind; retry shortly
+            appendLog("引擎连接中…2 秒后自动重试");
+            new android.os.Handler(android.os.Looper.getMainLooper())
+                    .postDelayed(this::installDsh, 2000);
+            return;
+        }
+        EngineBus.log("npm install @deepseek-ai/dsh@" + RuntimeManager.DSH_VERSION + " 已提交给引擎");
         EngineService.client().call("runtime.install-dsh", new org.json.JSONObject(), resp -> {
             if (resp.has("error")) {
-                appendLog("安装失败：" + resp.optJSONObject("error"));
+                EngineBus.log("dsh 安装失败：" + resp.optJSONObject("error"));
             } else {
-                appendLog("安装结果：" + resp.optJSONObject("result"));
+                EngineBus.log("dsh 安装结果：" + resp.optJSONObject("result"));
             }
         });
+    }
+
+    private void startEngineIfNeeded() {
+        if (EngineService.client() == null && !runtime.isReady()) return;
+        if (EngineService.client() == null) {
+            Intent i = new Intent(this, EngineService.class);
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+        }
     }
 
     private void stopEngine() {
@@ -682,6 +749,9 @@ public class MainActivity extends Activity implements EngineBus.Listener {
             case "tool.result":
                 appendLog("tool.result " + e.optString("preview"));
                 break;
+            case "engine.log":
+                EngineBus.log("引擎 · " + e.optString("text"));
+                break;
             default:
                 appendLog("event " + t);
         }
@@ -700,6 +770,6 @@ public class MainActivity extends Activity implements EngineBus.Listener {
     }
 
     static final class BuildConfigVersion {
-        static final String VERSION = "0.2.4-walk";
+        static final String VERSION = "0.3.1-walk";
     }
 }
