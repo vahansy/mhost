@@ -1,0 +1,18 @@
+# 构建产物与本地工具
+build/
+.temp/
+.keystore/
+*.apk
+*.aab
+*.zip
+*.tar.zst
+*.log
+
+# IDE
+.idea/
+*.iml
+.gradle/
+
+# OS
+.DS_Store
+Thumbs.db
