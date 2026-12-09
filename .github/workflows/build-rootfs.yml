@@ -72,26 +72,37 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -e
-          PACK=$(ls build/rootfs-arm64-*.tar.gz)
-          NAME=$(basename "$PACK")
-          TAG="rootfs-$(date -u +%Y%m%d)-$(md5sum "$PACK" | cut -c1-6)"
-          API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
-          AUTH="Authorization: Bearer $GH_TOKEN"
-          ACC="Accept: application/vnd.github+json"
-          if curl -sf -H "$AUTH" -H "$ACC" "$API/releases/tags/$TAG" > /tmp/rel.json; then
-            echo "release exists"
-          else
-            BODY="{\"tag_name\":\"$TAG\",\"name\":\"runtime pack $TAG\",\"body\":\"automated rootfs build\"}"
-            curl -sf -X POST -H "$AUTH" -H "$ACC" -H "Content-Type: application/json" -d "$BODY" "$API/releases" > /tmp/rel.json
-          fi
-          REL_ID=$(grep -o '"id":[0-9]*' /tmp/rel.json | head -1 | cut -d: -f2)
-          echo "release id: $REL_ID"
-          curl -sf -X POST -H "$AUTH" -H "Content-Type: application/octet-stream" \
-            --data-binary @"$PACK" \
-            "$API/releases/$REL_ID/assets?name=$NAME" > /tmp/up.json
-          DL=$(grep -o '"browser_download_url":[^,]*' /tmp/up.json | head -1 | cut -d\" -f4)
-          echo "download_url: $DL"
+          python3 - <<'PYEOF'
+          import json, os, glob, urllib.request
+          pack = glob.glob('build/rootfs-arm64-*.tar.gz')[0]
+          name = os.path.basename(pack)
+          import hashlib
+          tag = 'rootfs-' + __import__('datetime').datetime.utcnow().strftime('%Y%m%d') + '-' + hashlib.md5(open(pack,'rb').read()).hexdigest()[:6]
+          repo = os.environ['GITHUB_REPOSITORY']
+          tok = os.environ['GH_TOKEN']
+          hdr = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'User-Agent': 'mhost-ci'}
+
+          def api(url, data=None, method='GET', ctype=None, raw=False):
+              h = dict(hdr)
+              if ctype: h['Content-Type'] = ctype
+              req = urllib.request.Request(url, data=data, headers=h, method=method)
+              return urllib.request.urlopen(req).read()
+
+          releases = json.loads(api('https://api.github.com/repos/%s/releases' % repo).decode())
+          rel = next((r for r in releases if r['tag_name'] == tag), None)
+          if rel is None:
+              body = json.dumps({'tag_name': tag, 'name': 'runtime pack ' + tag, 'body': 'automated rootfs build'}).encode()
+              rel = json.loads(api('https://api.github.com/repos/%s/releases' % repo, body, 'POST', 'application/json').decode())
+          print('release', rel['tag_name'], rel['id'])
+          # delete existing asset with same name (idempotent)
+          for a in rel.get('assets', []):
+              if a['name'] == name:
+                  api('https://api.github.com/repos/%s/releases/assets/%s' % (repo, a['id']), None, 'DELETE')
+                  print('deleted old asset', name)
+          up = 'https://uploads.github.com/repos/%s/releases/%s/assets?name=%s' % (repo, rel['id'], name)
+          res = json.loads(api(up, open(pack, 'rb').read(), 'POST', 'application/gzip').decode())
+          print('download_url:', res['browser_download_url'])
+          PYEOF
 
       - uses: actions/upload-artifact@v4
         if: always()
