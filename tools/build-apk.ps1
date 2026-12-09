@@ -99,8 +99,8 @@ $baseApk = Join-Path $stage "base.apk"
     -I (Join-Path $stage "android.jar") `
     --min-sdk-version 26 `
     --target-sdk-version 28 `
-    --version-code 7 `
-    --version-name "0.2.3-walk" `
+    --version-code 15 `
+    --version-name "0.3.1-walk" `
     --auto-add-overlay @resArgs
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 
@@ -128,6 +128,26 @@ if (Test-Path $jniDir) {
         Pop-Location
     }
 }
+
+# Bundle rootfs into assets: one APK = app + full runtime, zero downloads.
+# NOTE: aapt add mangles the long filename via Windows 8.3 short names,
+# so we inject the entry with .NET ZipArchive instead (STORED: payload is gzip).
+Write-Host "== bundle rootfs into assets =="
+$srcRootfs = Join-Path $root "build\rootfs-arm64-0.3.0.tar.gz"
+if (-not (Test-Path $srcRootfs)) { throw "rootfs pack not found: $srcRootfs" }
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$apkStream = [System.IO.File]::Open($baseApk, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite)
+$zip = New-Object System.IO.Compression.ZipArchive($apkStream, [System.IO.Compression.ZipArchiveMode]::Update)
+$entry = $zip.CreateEntry("assets/rootfs/rootfs-arm64-0.3.0.tar.gz", [System.IO.Compression.CompressionLevel]::NoCompression)
+$es = $entry.Open()
+$fs = [System.IO.File]::OpenRead($srcRootfs)
+$fs.CopyTo($es)
+$fs.Close()
+$es.Close()
+$zip.Dispose()
+$apkStream.Close()
+Write-Host "rootfs bundled (stored, no recompress)"
 
 Write-Host "== zipalign =="
 $aligned = Join-Path $stage "aligned.apk"
