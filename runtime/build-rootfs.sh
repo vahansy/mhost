@@ -5,7 +5,7 @@ set -euo pipefail
 # MUST run on Linux arm64 (e.g. GitHub Actions ubuntu-24.04-arm).
 # Output: build/rootfs-arm64-<version>.tar.zst + manifest.json
 
-UBUNTU_BASE_URL="${UBUNTU_BASE_URL:-https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.2-base-arm64.tar.gz}"
+UBUNTU_BASE_URL="${UBUNTU_BASE_URL:-https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz}"
 NODE_VERSION="${NODE_VERSION:-24.9.0}"
 DSH_VERSION="${DSH_VERSION:-0.2.2-rc.5}"
 PACK_VERSION="${PACK_VERSION:-0.1.0}"
