@@ -78,16 +78,23 @@ jobs:
           TAG="rootfs-$(date -u +%Y%m%d)-$(md5sum "$PACK" | cut -c1-6)"
           API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
           AUTH="Authorization: Bearer $GH_TOKEN"
-          if curl -sf -H "$AUTH" "$API/releases/tags/$TAG" > /tmp/rel.json; then
-            REL_ID=$(jq -r .id /tmp/rel.json)
+          ACC="Accept: application/vnd.github+json"
+          if curl -sf -H "$AUTH" -H "$ACC" "$API/releases/tags/$TAG" > /tmp/rel.json; then
+            echo "release exists"
           else
-            curl -sf -X POST -H "$AUTH" -H "Content-Type: application/json" -d "{\"tag_name\":\"$TAG\",\"name\":\"runtime pack $TAG\",\"body\":\"automated rootfs build\"}" "$API/releases" > /tmp/rel.json
-            REL_ID=$(jq -r .id /tmp/rel.json)
+            BODY="{\"tag_name\":\"$TAG\",\"name\":\"runtime pack $TAG\",\"body\":\"automated rootfs build\"}"
+            curl -sf -X POST -H "$AUTH" -H "$ACC" -H "Content-Type: application/json" -d "$BODY" "$API/releases" > /tmp/rel.json
           fi
-          curl -sf -X POST -H "$AUTH" -H "Content-Type: application/octet-stream" --data-binary @"$PACK" "$API/releases/$REL_ID/assets?name=$NAME" > /tmp/up.json
-          echo "download_url: $(jq -r .browser_download_url /tmp/up.json)"
+          REL_ID=$(grep -o '"id":[0-9]*' /tmp/rel.json | head -1 | cut -d: -f2)
+          echo "release id: $REL_ID"
+          curl -sf -X POST -H "$AUTH" -H "Content-Type: application/octet-stream" \
+            --data-binary @"$PACK" \
+            "$API/releases/$REL_ID/assets?name=$NAME" > /tmp/up.json
+          DL=$(grep -o '"browser_download_url":[^,]*' /tmp/up.json | head -1 | cut -d\" -f4)
+          echo "download_url: $DL"
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: rootfs-arm64
           path: |
