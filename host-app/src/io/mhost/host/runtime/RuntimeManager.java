@@ -21,6 +21,22 @@ public final class RuntimeManager {
             "a811947048ab3ee03c8858c1922ebdd9e89b5f14507892b5eaddc3a7567f0415";
     public static final String DSH_VERSION = "0.2.2-rc.5";
 
+    /** 默认在线下载地址（可在 App 内设置页覆盖）。 */
+    public static final String DEFAULT_ROOTFS_URL =
+            "https://github.com/vahansy/mhost/releases/latest/download/rootfs-arm64-0.2.0.tar.gz";
+
+    public android.content.SharedPreferences prefs() {
+        return ctx.getSharedPreferences("mhost", Context.MODE_PRIVATE);
+    }
+
+    public String rootfsUrl() {
+        return prefs().getString("rootfs_url", DEFAULT_ROOTFS_URL);
+    }
+
+    public String rootfsSha() {
+        return prefs().getString("rootfs_sha", "");
+    }
+
     public interface Progress {
         void onProgress(String stage, int pct);
     }
@@ -165,7 +181,7 @@ public final class RuntimeManager {
         }
     }
 
-    static String sha256(File f) throws Exception {
+    public static String sha256(File f) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         try (InputStream in = new java.io.BufferedInputStream(new FileInputStream(f), 1 << 16)) {
             byte[] buf = new byte[1 << 16];
