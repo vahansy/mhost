@@ -1,0 +1,37 @@
+name: build-rootfs
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "rootfs-*"
+
+jobs:
+  rootfs:
+    # GitHub-hosted arm64 runner; requires a public repository.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install host deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zstd
+
+      - name: Build runtime pack
+        run: |
+          bash runtime/build-rootfs.sh
+          ls -lh build/rootfs-arm64-*
+
+      - name: Verify runtime pack
+        run: |
+          bash runtime/verify-rootfs.sh build/rootfs-arm64-*.tar.zst
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rootfs-arm64
+          path: |
+            build/rootfs-arm64-*.tar.zst
+            build/rootfs-arm64-*.manifest.json
+          retention-days: 30
