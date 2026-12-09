@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
 # Verify a runtime pack on a Linux arm64 host.
@@ -8,7 +8,7 @@ TARBALL="${1:?usage: verify-rootfs.sh <tarball>}"
 TARBALL="$(cd "$(dirname "$TARBALL")" && pwd)/$(basename "$TARBALL")"
 
 TMP="$(mktemp -d)"
-cleanup() { umount "$TMP/proc" 2>/dev/null || true; rm -rf "$TMP"; }
+cleanup() { sudo umount "$TMP/proc" 2>/dev/null || true; sudo rm -rf "$TMP" 2>/dev/null || true; }
 trap cleanup EXIT
 
 echo "==> unpack"
